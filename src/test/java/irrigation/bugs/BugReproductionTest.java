@@ -3,6 +3,7 @@ package irrigation.bugs;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -45,6 +46,7 @@ class BugReproductionTest {
     @Test
     void bug1_twoThreadsBothTakeTheLastWater() throws InterruptedException {
         UnsafeTank tank = new UnsafeTank(10);        // only enough for ONE draw of 10
+        AtomicInteger litersTaken = new AtomicInteger();
         CountDownLatch go = new CountDownLatch(1);
         Runnable draw = () -> {
             try {
@@ -52,7 +54,9 @@ class BugReproductionTest {
             } catch (InterruptedException e) {
                 return;
             }
-            tank.tryDraw(10);
+            if (tank.tryDraw(10)) {
+                litersTaken.addAndGet(10);
+            }
         };
         Thread a = new Thread(draw);
         Thread b = new Thread(draw);
@@ -63,7 +67,9 @@ class BugReproductionTest {
         b.join();
 
         // Both threads passed the check, so 20 L were taken from a 10 L tank:
-        assertEquals(-10, tank.level, "bug reproduced: the tank level went negative");
+        assertEquals(20, litersTaken.get(), "bug reproduced: 20 L were taken from a 10 L tank");
+        // We do not check tank.level. "level -= liters" is itself not atomic, so it usually ends at
+        // -10, but at 0 if one thread overwrites the other's update (see Bug 3 in docs/BUG_LOG.md).
         // The runtime assertion that LOCALIZES the bug is the representation invariant 0 <= level.
         // In the real WaterTank, checkRep() throws exactly here (see docs/BUG_LOG.md).
     }
