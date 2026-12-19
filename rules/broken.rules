@@ -1,0 +1,9 @@
+# This file has deliberate mistakes to show error recovery.
+# The program must report them and still run the valid rules.
+
+IF moisture < 30 THEN IRRIGATE 20;
+IF moisture < THEN IRRIGATE 5;
+IF temperature > 40 THEN IRRIGATE 10
+IF temperature > 44 THEN ALERT "Very hot";
+IF moisture @ 10 THEN ALERT "bad character";
+IF moisture < 20 THEN IRRIGATE 0;
