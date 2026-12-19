@@ -1,0 +1,29 @@
+# ======================================================================
+# Assignment 2 - Smart Irrigation little language: 12 rules
+# SE314 Software Construction
+#
+# Fields:     moisture (0..100 %), temperature (-30..70 C)
+# Operators:  <  >  <=  >=  ==
+# Logic:      AND (binds tighter), OR, parentheses
+# Actions:    IRRIGATE <liters>;   ALERT "<message>";
+# ======================================================================
+
+# ---- Group 1: irrigation by dryness level (mutually exclusive bands) ----
+IF moisture < 20 THEN IRRIGATE 30;                                   # R1  critically dry
+IF moisture >= 20 AND moisture < 30 THEN IRRIGATE 20;                # R2  dry
+IF moisture >= 30 AND moisture < 40 THEN IRRIGATE 10;                # R3  slightly dry
+
+# ---- Group 2: irrigation that also looks at the weather ----
+IF temperature > 40 AND moisture < 50 THEN IRRIGATE 10;              # R4  hot day, soil not wet
+IF temperature >= 44 AND moisture <= 45 THEN IRRIGATE 15;            # R5  heat wave
+IF moisture <= 15 AND temperature > 35 THEN IRRIGATE 25;             # R6  very dry AND warm
+
+# ---- Group 3: alerts for the farmer ----
+IF moisture == 0 THEN ALERT "Moisture is 0 - soil bone dry or sensor fault";             # R7
+IF temperature >= 46 THEN ALERT "Heat warning - crops at risk";                          # R8
+IF temperature > 45 OR moisture < 10 THEN ALERT "Emergency - check this zone now";       # R9
+IF (temperature > 40 OR moisture < 25) AND moisture < 60 THEN ALERT "Zone needs attention";  # R10
+
+# ---- Group 4: "no watering needed" notices ----
+IF moisture > 85 THEN ALERT "Soil very wet - no irrigation needed";                      # R11
+IF temperature < 25 AND moisture > 70 THEN ALERT "Cool and wet - watering can wait";     # R12

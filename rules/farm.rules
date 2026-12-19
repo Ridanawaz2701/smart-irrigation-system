@@ -1,0 +1,6 @@
+# Smart Irrigation policy.
+# Lines starting with # are comments.
+
+IF moisture < 30 THEN IRRIGATE 20;
+IF temperature > 40 AND moisture < 50 THEN IRRIGATE 10;
+IF temperature >= 46 OR moisture == 0 THEN ALERT "Extreme conditions - check this zone";
