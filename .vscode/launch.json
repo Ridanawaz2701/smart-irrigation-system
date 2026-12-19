@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run Assignment 2 (12 rules)",
+      "request": "launch",
+      "mainClass": "irrigation.Main",
+      "args": "rules/assignment2.rules",
+      "vmArgs": "-ea"
+    },
+    {
+      "type": "java",
+      "name": "Run Smart Irrigation (farm.rules)",
+      "request": "launch",
+      "mainClass": "irrigation.Main",
+      "args": "rules/farm.rules",
+      "vmArgs": "-ea"
+    },
+    {
+      "type": "java",
+      "name": "Run Smart Irrigation (broken.rules - error recovery demo)",
+      "request": "launch",
+      "mainClass": "irrigation.Main",
+      "args": "rules/broken.rules",
+      "vmArgs": "-ea"
+    }
+  ]
+}
