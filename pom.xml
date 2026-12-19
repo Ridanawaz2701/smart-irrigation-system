@@ -15,6 +15,8 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <antlr.version>4.13.2</antlr.version>
     <junit.version>5.10.2</junit.version>
+    <!-- class started by "mvn compile exec:java"; the "ui" profile below starts the dashboard -->
+    <exec.mainClass>irrigation.Main</exec.mainClass>
   </properties>
 
   <dependencies>
@@ -68,15 +70,22 @@
         <version>3.2.5</version>
       </plugin>
 
-      <!-- Lets you start the program with:  mvn compile exec:java -->
+      <!-- Lets you start the program with:  mvn compile exec:java
+           and the web dashboard with:       mvn compile exec:java -Pui -->
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.2.0</version>
-        <configuration>
-          <mainClass>irrigation.Main</mainClass>
-        </configuration>
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <id>ui</id>
+      <properties>
+        <exec.mainClass>irrigation.ui.DashboardMain</exec.mainClass>
+      </properties>
+    </profile>
+  </profiles>
 </project>

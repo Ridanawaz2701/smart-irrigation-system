@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "Open the dashboard (UI)",
+      "request": "launch",
+      "mainClass": "irrigation.ui.DashboardMain",
+      "vmArgs": "-ea"
+    },
+    {
+      "type": "java",
       "name": "Run Assignment 2 (12 rules)",
       "request": "launch",
       "mainClass": "irrigation.Main",

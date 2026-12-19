@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Irrigation Agent</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3C11 11 7 15 7 20a9 9 0 0 0 18 0c0-5-4-9-9-17z' fill='%230a6a9c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="scene">
+  <header>
+    <div>
+      <h1>Smart Irrigation Agent</h1>
+      <p id="status" role="status">Loading rules</p>
+    </div>
+    <form id="run">
+      <label>Tank (L)<input id="tank" type="number" min="10" max="1000" value="100" required></label>
+      <label>Readings per zone<input id="readings" type="number" min="1" max="50" value="8" required></label>
+      <label>Speed
+        <select id="delay"><option value="2500">Slow</option><option value="1200" selected>Normal</option><option value="300">Fast</option></select>
+      </label>
+      <label>Weather
+        <select id="weather"><option value="same" selected>Same every run</option><option value="new">New every run</option></select>
+      </label>
+      <button id="start" type="submit">Start run</button>
+      <button id="stop" type="button" hidden>Stop run</button>
+    </form>
+  </header>
+  <section class="farm" id="farm" aria-label="Farm">
+    <div class="tank-cell">
+      <div class="tank"><div class="water" id="water"></div><p><strong id="level">100 L</strong><span id="capacity">of 100 L</span></p></div>
+      <div class="tank-legs"></div>
+      <p class="tank-name">Shared tank</p>
+    </div>
+  </section>
+</div>
+
+<main>
+  <section class="rules">
+    <div class="head">
+      <h2>Rules</h2>
+      <label class="inline">Policy file <select id="policy"></select></label>
+    </div>
+    <div class="editor">
+      <div class="gutter" id="gutter" aria-hidden="true"></div>
+      <div class="code">
+        <pre id="paint" aria-hidden="true"></pre>
+        <textarea id="source" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" aria-label="Policy rules"></textarea>
+      </div>
+    </div>
+    <div id="problems" aria-live="polite"></div>
+    <p class="note">You can edit the rules here and start a run with them. The file on disk is not changed.</p>
+  </section>
+
+  <section class="activity">
+    <div class="head">
+      <h2>Activity</h2>
+      <label class="inline">Show
+        <select id="filter">
+          <option value="all">Everything</option><option value="IRRIGATED">Irrigation</option>
+          <option value="SKIPPED">Skipped, tank too low</option><option value="ALERTED">Alerts</option>
+        </select>
+      </label>
+    </div>
+    <div class="log" id="log" tabindex="0" aria-label="Activity, newest first"></div>
+  </section>
+
+  <section class="test">
+    <div class="head"><h2>Test a reading</h2></div>
+    <p class="note">Choose a sensor reading to see which rules would fire. Select a rule to see how its condition is evaluated.</p>
+    <div class="sliders">
+      <label>Moisture <output id="mOut">42 %</output><input id="mIn" type="range" min="0" max="100" value="42"></label>
+      <label>Temperature <output id="tOut">45 °C</output><input id="tIn" type="range" min="-30" max="70" value="45"></label>
+    </div>
+    <div class="trace">
+      <div id="ruleList" class="rule-list" role="group" aria-label="Rules"></div>
+      <div class="tree-box"><p id="treeTitle"></p><div id="tree"></div></div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
