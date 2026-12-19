@@ -22,7 +22,7 @@ mvn -Dtest=BugReproductionTest test
 "WATER ACCOUNTING ERROR".
 
 **Reproduce.** `BugReproductionTest.bug1_twoThreadsBothTakeTheLastWater`: a tank with 10 L, two threads each draw 10 L
-at the same moment. The test shows the final level is -10.
+at the same moment. The test shows that both draws succeed, so 20 L leave a 10 L tank.
 
 **Localize.**
 1. The runtime assertion that catches it is the representation invariant of the tank: `0 <= level`. If the
@@ -57,6 +57,30 @@ of every public method, the failing assertion at the end of `addWater` (but not 
 **Fix.** `moisture = Math.min(100, moisture + liters);` in `ZoneState.addWater`.
 
 **Prevent.** `ZoneStateTest.addWaterNeverPushesMoistureAbove100` (boundary partition: an amount that would pass 100).
+
+---
+
+## Bug 3: the test for Bug 1 fails at random
+
+**Symptom.** `mvn test` is green most of the time, but sometimes `bug1_twoThreadsBothTakeTheLastWater` fails with
+`expected: <-10> but was: <0>`, although no code was changed.
+
+**Reproduce.** Run only this test many times in a loop. It failed in 42 of 1500 runs.
+
+**Localize.**
+1. The assertion shows the exact value: the level is 0, not -10. So only one of the two subtractions was kept.
+2. Both threads passed the check, so both executed `level -= liters`.
+3. That statement is three steps: read `level`, subtract, write it back. If both threads read 10 before either one
+   writes, both write 0. This is a **lost update**.
+
+**Root cause.** The test expected one exact result from code that has a race condition on purpose. The pause before the
+update makes both threads pass the check, but it does not fix the order of the two updates.
+
+**Fix.** `BugReproductionTest`: count the liters that were handed out with an `AtomicInteger` and expect 20. That is the
+real damage (20 L from a 10 L tank), and it does not depend on the order of the updates. The real `WaterTank` was never
+affected, because its lock covers the whole update.
+
+**Prevent.** The same loop of 1500 runs passes without a failure.
 
 ---
 

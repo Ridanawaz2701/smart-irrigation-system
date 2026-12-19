@@ -89,5 +89,5 @@ check this equality.
 * `PolicyEngineIntegrationTest.manyZonesInParallelConserveWater`: 6 zone workers run in parallel, repeated 20 times;
   water must be conserved every time.
 * `FarmSessionTest.waterIsConservedWhenTheTankRunsEmpty`: the same equality for dashboard runs, repeated 30 times.
-* `BugReproductionTest.bug1_...`: shows what happens WITHOUT the lock. It is *deterministic* because the broken
+* `BugReproductionTest.bug1_...`: shows what happens WITHOUT the lock. It is *repeatable* because the broken
   copy sleeps between check and update, which forces the unlucky interleaving.
