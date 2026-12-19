@@ -11,8 +11,9 @@ own branch and pull request, and the teammate who did not open it reviews it bef
 | 2 | `feature/rule-language` | Grammar, AST, parser, rule engine | Nida | Rida |
 | 3 | `feature/farm-simulation` | Sensors, zone threads, `FarmSession` | Rida | Nida |
 | 4 | `feature/dashboard` | Web dashboard, README, documents | Nida | Rida |
-| 5 | `bugfix/flaky-race-test` | Small fix: test for Bug 1 no longer fails at random | Rida | Nida |
+| 5 | `bugfix/flaky-race-test` | Small fix: test for Bug 1 no longer fails at random | Nida | Rida |
 
+Note: Nida opened pull request 2, but its commits appear under Rida's account.
 Every later fix gets its own `bugfix/*` branch and pull request.
 
 ## Rules
